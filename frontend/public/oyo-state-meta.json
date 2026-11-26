@@ -1,0 +1,21 @@
+{
+  "viewBox": [
+    0,
+    0,
+    1000,
+    1200
+  ],
+  "lcu": {
+    "lon": 3.8764195386308744,
+    "lat": 7.327555568195423,
+    "x": 615.4796544988002,
+    "y": 995.8172645828085
+  },
+  "bounds": {
+    "minLon": 2.676932,
+    "maxLon": 4.5689983,
+    "minLat": 7.080101,
+    "maxLat": 9.1883106
+  },
+  "attribution": "Boundary © OpenStreetMap contributors (ODbL)"
+}

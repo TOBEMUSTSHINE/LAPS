@@ -1,0 +1,45 @@
+{
+  "name": "backend",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "watch": "bun --watch index.ts",
+    "start:ngrok": "command -v ngrok >/dev/null && ngrok http 5000 || echo 'ngrok not installed — skipping tunnel'",
+    "start:server": "nodemon --exec bun run src/server.ts",
+    "dev": "bun run start:server",
+    "dev:tunnel": "concurrently -c \"blue,magenta\" -n \"SERVER,NGROK\" \"bun run start:server\" \"bun run start:ngrok\"",
+    "build": "bun build ./src/server.ts --outdir ./dist --target bun --sourcemap",
+    "start": "bun ./dist/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "concurrently": "^9.2.1",
+    "nodemon": "^3.1.14"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@better-auth/mongo-adapter": "^1.5.3",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/morgan": "^1.9.10",
+    "better-auth": "^1.5.5",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "groq-sdk": "^1.6.0",
+    "helmet": "^8.1.0",
+    "mammoth": "^1.13.0",
+    "mongodb": "^7.1.0",
+    "mongoose": "^9.2.4",
+    "morgan": "^1.10.1",
+    "pdf-parse": "^2.4.5",
+    "socket.io": "^4.8.3",
+    "uploadthing": "^7.7.4",
+    "web-push": "^4.0.0"
+  }
+}
