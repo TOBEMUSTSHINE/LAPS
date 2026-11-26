@@ -3,5 +3,7 @@
     "bun.lock": "plaintext",
     "**/bun.lock": "plaintext"
   },
-  "json.validate.enable": true
+  "json.validate.enable": true,
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true
 }

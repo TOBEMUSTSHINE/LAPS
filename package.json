@@ -11,5 +11,9 @@
     "typecheck": "bun run --filter '*' typecheck",
     "start:frontend": "bun run --filter frontend start",
     "start:backend": "bun run --filter backend start"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "vite": "^7.1.7"
   }
 }
