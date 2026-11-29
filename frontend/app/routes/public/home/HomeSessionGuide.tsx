@@ -7,13 +7,36 @@ import {
   GraduationCap,
   Landmark,
   Mail,
-  Phone,
   ShieldCheck,
   Vote,
 } from "lucide-react";
 import type { PlatformSettings } from "@/types";
 import BrandLogo from "@/components/global/BrandLogo";
+import {
+  LAPS_INSTAGRAM_HANDLE,
+  LAPS_INSTAGRAM_URL,
+  publicContactEmail,
+} from "@/lib/public-contact";
 import { ArrowPill } from "../shell/primitives";
+
+function InstagramGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
 
 
 const STEPS = [
@@ -391,41 +414,37 @@ export default function HomeSessionGuide({
         </div>
       </div>
 
-      {(settings?.supportEmail || settings?.supportPhone) && (
-        <div
-          className="pub-soft mt-5 flex flex-col gap-4 rounded-[1.75rem] bg-(--pub-brand) px-6 py-6 text-(--pub-on-brand) sm:flex-row sm:items-center sm:justify-between sm:px-8"
-          style={{ animationDelay: "520ms" }}
-        >
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-(--pub-gold)">
-              Need help?
-            </p>
-            <p className="mt-2 text-lg font-bold tracking-tight">
-              Reach the {associationName} executive desk.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            {settings.supportEmail ? (
-              <a
-                href={`mailto:${settings.supportEmail}`}
-                className="inline-flex items-center gap-2 rounded-full bg-white/12 px-4 py-2.5 text-sm font-semibold text-(--pub-on-brand) transition hover:bg-white/18"
-              >
-                <Mail className="size-4" />
-                {settings.supportEmail}
-              </a>
-            ) : null}
-            {settings.supportPhone ? (
-              <a
-                href={`tel:${settings.supportPhone}`}
-                className="inline-flex items-center gap-2 rounded-full bg-(--pub-gold) px-4 py-2.5 text-sm font-semibold text-(--pub-on-gold)"
-              >
-                <Phone className="size-4" />
-                {settings.supportPhone}
-              </a>
-            ) : null}
-          </div>
+      <div
+        className="pub-soft mt-5 flex flex-col gap-4 rounded-[1.75rem] bg-(--pub-brand) px-6 py-6 text-(--pub-on-brand) sm:flex-row sm:items-center sm:justify-between sm:px-8"
+        style={{ animationDelay: "520ms" }}
+      >
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-(--pub-gold)">
+            Need help?
+          </p>
+          <p className="mt-2 text-lg font-bold tracking-tight">
+            Reach the {associationName} executive desk.
+          </p>
         </div>
-      )}
+        <div className="flex flex-wrap gap-3">
+          <a
+            href={`mailto:${publicContactEmail(settings?.supportEmail)}`}
+            className="inline-flex items-center gap-2 rounded-full bg-white/12 px-4 py-2.5 text-sm font-semibold text-(--pub-on-brand) transition hover:bg-white/18"
+          >
+            <Mail className="size-4" />
+            {publicContactEmail(settings?.supportEmail)}
+          </a>
+          <a
+            href={LAPS_INSTAGRAM_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-(--pub-gold) px-4 py-2.5 text-sm font-semibold text-(--pub-on-gold)"
+          >
+            <InstagramGlyph className="size-4" />
+            {LAPS_INSTAGRAM_HANDLE}
+          </a>
+        </div>
+      </div>
     </section>
   );
 }

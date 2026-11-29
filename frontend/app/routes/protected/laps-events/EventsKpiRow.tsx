@@ -96,7 +96,7 @@ export function EventsKpiRow({
 
   return (
     <>
-      <div className="-mx-3 flex min-w-0 gap-2 overflow-x-auto px-3 pb-0.5 [-ms-overflow-style:none] scrollbar-none snap-x snap-mandatory sm:mx-0 sm:grid sm:grid-cols-5 sm:gap-2 sm:overflow-visible sm:px-0 sm:pb-0 sm:snap-none [&::-webkit-scrollbar]:hidden">
+      <div className="-mx-3 flex min-w-0 gap-2 overflow-x-auto px-3 pb-0.5 [-ms-overflow-style:none] scrollbar-none snap-x snap-mandatory sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-2 sm:overflow-visible sm:px-0 sm:pb-0 sm:snap-none lg:grid-cols-5 [&::-webkit-scrollbar]:hidden">
         {cards.map((card) => {
           const active = filter === card.key;
           return (
@@ -106,7 +106,7 @@ export function EventsKpiRow({
               onClick={() => select(card.key)}
               aria-pressed={active}
               className={cn(
-                "w-39 shrink-0 snap-start text-left outline-none transition sm:w-auto sm:min-w-0 sm:flex-1",
+                "w-[8.75rem] shrink-0 snap-start text-left outline-none transition sm:w-auto sm:min-w-0 sm:flex-1",
                 "rounded-[20px] focus-visible:ring-2 focus-visible:ring-primary/35",
               )}
             >

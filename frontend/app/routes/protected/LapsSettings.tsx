@@ -28,7 +28,6 @@ import {
   Landmark,
   Loader2,
   Mail,
-  Phone,
   Save,
   Users,
   Wallet,
@@ -990,34 +989,36 @@ export default function LapsSettings() {
           <SectionCard
             icon={Mail}
             title="Support"
-            description="Where members reach the executive when something goes wrong."
+            description="Public contact is email + Instagram (@laps_lcu). No phone/hotline is shown on the site."
             delay={160}
           >
-            <div className="grid gap-2.5 sm:grid-cols-2">
-              <FieldCard label="Support email">
-                <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input
-                    className={cn(fieldClass, "pl-10")}
-                    type="email"
-                    value={String(form.supportEmail ?? "")}
-                    onChange={(e) => setField("supportEmail", e.target.value)}
-                    placeholder="support@laps.org"
-                  />
-                </div>
-              </FieldCard>
-              <FieldCard label="Support phone">
-                <div className="relative">
-                  <Phone className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input
-                    className={cn(fieldClass, "pl-10")}
-                    value={String(form.supportPhone ?? "")}
-                    onChange={(e) => setField("supportPhone", e.target.value)}
-                    placeholder="080…"
-                  />
-                </div>
-              </FieldCard>
-            </div>
+            <FieldCard
+              label="Support email"
+              hint="Shown on Home, About, Sponsorship, and Footer. Defaults to contactleadcityphysio@gmail.com when empty."
+            >
+              <div className="relative">
+                <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  className={cn(fieldClass, "pl-10")}
+                  type="email"
+                  value={String(form.supportEmail ?? "")}
+                  onChange={(e) => setField("supportEmail", e.target.value)}
+                  placeholder="contactleadcityphysio@gmail.com"
+                />
+              </div>
+            </FieldCard>
+            <p className="rounded-2xl border border-black/6 bg-muted/30 px-3 py-2.5 text-xs text-muted-foreground dark:border-white/10 dark:bg-white/5">
+              Instagram is fixed on the public site as{" "}
+              <a
+                href="https://www.instagram.com/laps_lcu/"
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-foreground underline-offset-2 hover:underline"
+              >
+                @laps_lcu
+              </a>
+              .
+            </p>
           </SectionCard>
 
           <SectionCard
@@ -1089,7 +1090,7 @@ export default function LapsSettings() {
               <PreviewRow label="Account name" value={form.accountName} />
               <PreviewRow label="Account number" value={form.accountNumber} />
               <PreviewRow label="Email" value={form.supportEmail} />
-              <PreviewRow label="Phone" value={form.supportPhone} />
+              <PreviewRow label="Instagram" value="@laps_lcu" />
             </div>
 
             {form.duesInstructions ? (

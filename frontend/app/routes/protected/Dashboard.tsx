@@ -345,15 +345,23 @@ export default function Dashboard() {
             Paid share of membership
           </p>
           <SemiRingStat value={duesClearance} label="Dues completed" />
-          <div className="mt-4 grid grid-cols-2 gap-2 text-center text-xs">
-            <div className="rounded-2xl bg-muted/70 px-2 py-2 dark:bg-white/5">
-              <p className="font-semibold tabular-nums">{paid}</p>
-              <p className="text-muted-foreground">Paid</p>
-            </div>
-            <div className="rounded-2xl bg-muted/70 px-2 py-2 dark:bg-white/5">
-              <p className="font-semibold tabular-nums">{unpaid}</p>
-              <p className="text-muted-foreground">Unpaid</p>
-            </div>
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            {[
+              { value: paid, label: "Paid" },
+              { value: unpaid, label: "Unpaid" },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="flex flex-col items-center rounded-2xl bg-muted/70 px-2.5 py-2.5 text-center dark:bg-white/5"
+              >
+                <p className="text-base font-semibold tabular-nums sm:text-lg">
+                  {stat.value}
+                </p>
+                <p className="text-[11px] text-muted-foreground sm:text-xs">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
           </div>
         </DashCard>
 
@@ -372,19 +380,24 @@ export default function Dashboard() {
           <p className="mt-1 text-sm text-muted-foreground">
             Receipts in the verification queue
           </p>
-          <div className="mt-5 grid grid-cols-3 gap-2 text-center text-xs">
-            <div className="rounded-2xl bg-muted/70 px-2 py-2.5 dark:bg-white/5">
-              <p className="font-semibold tabular-nums">{pendingDues}</p>
-              <p className="text-muted-foreground">Pending</p>
-            </div>
-            <div className="rounded-2xl bg-muted/70 px-2 py-2.5 dark:bg-white/5">
-              <p className="font-semibold tabular-nums">{paid}</p>
-              <p className="text-muted-foreground">Paid</p>
-            </div>
-            <div className="rounded-2xl bg-muted/70 px-2 py-2.5 dark:bg-white/5">
-              <p className="font-semibold tabular-nums">{provisional}</p>
-              <p className="text-muted-foreground">Provisional</p>
-            </div>
+          <div className="mt-5 flex flex-wrap gap-1.5">
+            {[
+              { value: pendingDues, label: "pending" },
+              { value: paid, label: "paid" },
+              { value: provisional, label: "provisional" },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="inline-flex items-baseline gap-1 rounded-full bg-muted/70 px-2.5 py-1 dark:bg-white/5"
+              >
+                <span className="text-sm font-semibold tabular-nums tracking-tight">
+                  {stat.value}
+                </span>
+                <span className="text-[10px] font-medium text-muted-foreground">
+                  {stat.label}
+                </span>
+              </div>
+            ))}
           </div>
           <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
             <button

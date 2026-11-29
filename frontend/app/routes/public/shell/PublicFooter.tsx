@@ -1,10 +1,15 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
-import { useMutation } from "@tanstack/react-query";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { ArrowRight, Loader2, Mail } from "lucide-react";
 import { toast } from "sonner";
-import { subscribeNewsletter } from "@/lib/api";
+import { getSettings, subscribeNewsletter } from "@/lib/api";
 import { queryError } from "@/components/laps/format";
+import {
+  LAPS_INSTAGRAM_HANDLE,
+  LAPS_INSTAGRAM_URL,
+  publicContactEmail,
+} from "@/lib/public-contact";
 
 const COLUMNS = [
   {
@@ -48,6 +53,8 @@ const COLUMNS = [
 export default function PublicFooter() {
   const year = new Date().getFullYear();
   const [email, setEmail] = useState("");
+  const settings = useQuery({ queryKey: ["settings"], queryFn: getSettings });
+  const deskEmail = publicContactEmail(settings.data?.supportEmail);
 
   const subscribe = useMutation({
     mutationFn: () => subscribeNewsletter(email.trim(), "footer"),
@@ -84,6 +91,38 @@ export default function PublicFooter() {
                 learning, programme dates, and session dues for every level at
                 Lead City University, Ibadan.
               </p>
+
+              <div className="mt-5 flex flex-col gap-2.5 text-sm">
+                <a
+                  href={`mailto:${deskEmail}`}
+                  className="inline-flex min-w-0 items-center gap-2 break-all text-white/70 transition hover:text-(--pub-gold)"
+                >
+                  <Mail className="size-4 shrink-0" />
+                  {deskEmail}
+                </a>
+                <a
+                  href={LAPS_INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 text-white/70 transition hover:text-(--pub-gold)"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="size-4 shrink-0"
+                    aria-hidden
+                  >
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                  {LAPS_INSTAGRAM_HANDLE}
+                </a>
+              </div>
 
               <div className="mt-8">
                 <p className="text-sm font-semibold text-white">Newsletter</p>

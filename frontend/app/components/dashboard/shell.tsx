@@ -168,14 +168,14 @@ export function KpiCard({
   return (
     <DashCard
       accent={accent}
-      className={cn("min-w-37.5 flex-1", className)}
+      className={cn("min-w-0 flex-1 p-3 sm:min-w-37.5 sm:p-4 md:p-5", className)}
       delay={delay}
       to={to}
     >
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-start justify-between gap-1.5 sm:gap-3">
         <p
           className={cn(
-            "text-[11px] font-medium uppercase tracking-wide",
+            "min-w-0 text-[9px] font-medium uppercase tracking-wide sm:text-[11px]",
             accent
               ? "text-primary-foreground/70"
               : "text-muted-foreground",
@@ -186,19 +186,19 @@ export function KpiCard({
         {Icon ? (
           <span
             className={cn(
-              "flex size-8 items-center justify-center rounded-xl transition duration-300 group-hover:scale-110",
+              "flex size-6 shrink-0 items-center justify-center rounded-lg transition duration-300 group-hover:scale-110 sm:size-8 sm:rounded-xl",
               accent
                 ? "bg-white/15 text-primary-foreground"
                 : "bg-primary/10 text-primary dark:bg-white/10 dark:text-foreground",
             )}
           >
-            <Icon className="size-4" />
+            <Icon className="size-3 sm:size-4" />
           </span>
         ) : null}
       </div>
       <p
         className={cn(
-          "mt-3 text-3xl font-semibold tabular-nums tracking-tight capitalize",
+          "mt-1.5 text-xl font-semibold tabular-nums tracking-tight capitalize sm:mt-3 sm:text-3xl",
           accent ? "text-primary-foreground" : "text-foreground",
         )}
       >
@@ -207,7 +207,7 @@ export function KpiCard({
       {hint ? (
         <p
           className={cn(
-            "mt-2 text-xs font-medium",
+            "mt-1 text-[10px] font-medium leading-snug sm:mt-2 sm:text-xs",
             accent && "text-primary-foreground/70",
             !accent &&
               tone === "up" &&

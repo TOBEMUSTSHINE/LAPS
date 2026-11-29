@@ -58,7 +58,6 @@ export default function Sponsorship() {
         packageInterest={packageInterest}
         onPackageChange={setPackageInterest}
         supportEmail={settings.data?.supportEmail}
-        supportPhone={settings.data?.supportPhone}
       />
 
       <div className="pub-wrap pb-16" data-aos>

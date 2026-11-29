@@ -3,12 +3,16 @@ import { useQuery } from "@tanstack/react-query";
 import {
   GraduationCap,
   Mail,
-  Phone,
   ShieldCheck,
   Vote,
 } from "lucide-react";
 import { getSettings } from "@/lib/api";
 import BrandLogo from "@/components/global/BrandLogo";
+import {
+  LAPS_INSTAGRAM_HANDLE,
+  LAPS_INSTAGRAM_URL,
+  publicContactEmail,
+} from "@/lib/public-contact";
 import {
   ArrowPill,
   CenterHero,
@@ -260,25 +264,43 @@ export default function About() {
           }
           secondary={
             <a
-              href={`mailto:${settings.data?.supportEmail || ""}`}
+              href={`mailto:${publicContactEmail(settings.data?.supportEmail)}`}
               className="inline-flex items-center gap-2 text-sm font-semibold text-(--pub-on-brand)/85 underline-offset-4 hover:underline"
             >
               <Mail className="size-4" />
-              {settings.data?.supportEmail || "Contact coming soon"}
+              {publicContactEmail(settings.data?.supportEmail)}
             </a>
           }
           media={
             <div className="flex h-full min-h-56 flex-col justify-between p-6 sm:p-8">
               <BrandLogo seal className="size-16 ring-2 ring-white/20" />
               <div className="space-y-3 text-sm text-(--pub-on-brand)/80">
-                <p className="inline-flex items-center gap-2">
-                  <Mail className="size-4 text-(--pub-gold)" />
-                  {settings.data?.supportEmail || "support email coming soon"}
+                <p className="inline-flex min-w-0 items-center gap-2 break-all">
+                  <Mail className="size-4 shrink-0 text-(--pub-gold)" />
+                  {publicContactEmail(settings.data?.supportEmail)}
                 </p>
-                <p className="inline-flex items-center gap-2">
-                  <Phone className="size-4 text-(--pub-gold)" />
-                  {settings.data?.supportPhone || "support phone coming soon"}
-                </p>
+                <a
+                  href={LAPS_INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 transition hover:text-(--pub-gold)"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="size-4 shrink-0 text-(--pub-gold)"
+                    aria-hidden
+                  >
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                  {LAPS_INSTAGRAM_HANDLE}
+                </a>
               </div>
             </div>
           }

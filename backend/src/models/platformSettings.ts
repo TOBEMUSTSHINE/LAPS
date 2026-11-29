@@ -42,7 +42,7 @@ export const SETTINGS_DEFAULTS = {
   duesCurrency: "NGN",
   duesSession: "",
   duesInstructions: "",
-  supportEmail: "",
+  supportEmail: "contactleadcityphysio@gmail.com",
   supportPhone: "",
   heroExcos: [] as IHeroExco[],
   learningCardImageUrl: "",

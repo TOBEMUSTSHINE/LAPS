@@ -40,26 +40,29 @@ export default function LevelChangeQueue() {
   const rows = queue.data ?? [];
 
   return (
-    <DashCard delay={20} className="p-4!">
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="flex size-9 items-center justify-center rounded-2xl bg-[#012360]/10 text-[#012360] dark:bg-white/10 dark:text-foreground">
-            <GraduationCap className="size-4" />
-          </span>
-          <div>
-            <h2 className="text-sm font-semibold">Level change requests</h2>
-            <p className="text-xs text-muted-foreground">
-              Approve promotions so AI Study packs stay level-accurate
-            </p>
-          </div>
-        </div>
-        <span className="rounded-full bg-[#e7edf5] px-2.5 py-1 text-[11px] font-bold text-[#012360] dark:bg-white/10 dark:text-foreground">
-          {rows.length} pending
+    <DashCard delay={20} className="p-3! sm:p-4!">
+      <div className="mb-2 flex items-start gap-2 sm:mb-3">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#012360]/10 text-[#012360] dark:bg-white/10 dark:text-foreground sm:size-9 sm:rounded-2xl">
+          <GraduationCap className="size-3.5 sm:size-4" />
         </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-2">
+            <h2 className="text-sm font-semibold leading-snug">
+              Level change requests
+            </h2>
+            <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[#e7edf5] px-2 py-0.5 text-[10px] font-semibold text-[#012360] dark:bg-white/10 dark:text-foreground sm:text-[11px]">
+              <span className="tabular-nums">{rows.length}</span>
+              pending
+            </span>
+          </div>
+          <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground sm:text-xs">
+            Approve promotions so AI Study packs stay level-accurate
+          </p>
+        </div>
       </div>
 
       {queue.isLoading ? (
-        <p className="py-6 text-center text-sm text-muted-foreground">
+        <p className="py-3 text-center text-xs text-muted-foreground sm:text-sm">
           Loading requests…
         </p>
       ) : null}
@@ -129,7 +132,7 @@ export default function LevelChangeQueue() {
           </div>
         ))}
         {!queue.isLoading && rows.length === 0 ? (
-          <p className="py-6 text-center text-sm text-muted-foreground">
+          <p className="py-2.5 text-center text-xs text-muted-foreground sm:py-3 sm:text-sm">
             No pending level changes.
           </p>
         ) : null}

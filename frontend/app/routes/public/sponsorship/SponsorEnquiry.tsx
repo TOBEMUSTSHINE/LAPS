@@ -1,23 +1,27 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import { Mail, Phone } from "lucide-react";
+import { Mail } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { createSponsorship } from "@/lib/api";
+import {
+  LAPS_INSTAGRAM_HANDLE,
+  LAPS_INSTAGRAM_URL,
+  publicContactEmail,
+} from "@/lib/public-contact";
 import { SPONSOR_PACKAGES } from "./packages";
 
 export default function SponsorEnquiry({
   packageInterest,
   onPackageChange,
   supportEmail,
-  supportPhone,
 }: {
   packageInterest: string;
   onPackageChange: (value: string) => void;
   supportEmail?: string;
-  supportPhone?: string;
 }) {
+  const deskEmail = publicContactEmail(supportEmail);
   const [pending, setPending] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -84,14 +88,35 @@ export default function SponsorEnquiry({
           </div>
 
           <div className="mt-8 flex flex-col items-center gap-2.5 text-sm text-(--pub-grey) sm:mt-6 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-5 sm:gap-y-2 md:items-start md:justify-start lg:mt-8 lg:flex-col lg:gap-2.5">
-            <p className="inline-flex min-w-0 items-center gap-2 break-all">
+            <a
+              href={`mailto:${deskEmail}`}
+              className="inline-flex min-w-0 items-center gap-2 break-all transition hover:text-(--pub-ink)"
+            >
               <Mail className="size-4 shrink-0 text-(--pub-ink)" />
-              {supportEmail || "support email coming soon"}
-            </p>
-            <p className="inline-flex items-center gap-2">
-              <Phone className="size-4 shrink-0 text-(--pub-ink)" />
-              {supportPhone || "support phone coming soon"}
-            </p>
+              {deskEmail}
+            </a>
+            <a
+              href={LAPS_INSTAGRAM_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 transition hover:text-(--pub-ink)"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="size-4 shrink-0 text-(--pub-ink)"
+                aria-hidden
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              {LAPS_INSTAGRAM_HANDLE}
+            </a>
           </div>
         </div>
 
