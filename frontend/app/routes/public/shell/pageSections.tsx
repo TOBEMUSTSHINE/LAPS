@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils";
 import { ArrowPill, GoldMark, PubWrap, SectionHead } from "./primitives";
 
 const PASTELS = [
-  "bg-[#FBF3E0] text-(--pub-ink)",
-  "bg-[#E8EEF7] text-(--pub-ink)",
-  "bg-[#F3E9EF] text-(--pub-ink)",
+  "bg-[#FBF3E0] text-[#012360] dark:bg-[#2f2818] dark:text-[#f6ecd8]",
+  "bg-[#E8EEF7] text-[#012360] dark:bg-[#1a2436] dark:text-[#e8eef7]",
+  "bg-[#F3E9EF] text-[#012360] dark:bg-[#2a1f28] dark:text-[#f3e9ef]",
 ] as const;
 
 /** Centered product-style hero (TimBot length). No sparkle chrome. */
@@ -73,13 +73,13 @@ export function FeatureTrio({
             )}
             style={{ animationDelay: `${i * 0.08}s` }}
           >
-            <span className="flex size-11 items-center justify-center rounded-2xl bg-white/80 text-(--pub-brand) shadow-sm">
+            <span className="flex size-11 items-center justify-center rounded-2xl bg-white/80 text-[#012360] shadow-sm dark:bg-white/10 dark:text-[#E8A317]">
               <item.icon className="size-5" />
             </span>
             <h3 className="mt-5 font-display text-xl font-bold tracking-tight">
               {item.title}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-(--pub-grey)">
+            <p className="mt-2 text-sm leading-relaxed text-[#5c6b82] dark:text-white/65">
               {item.copy}
             </p>
           </div>
@@ -106,7 +106,7 @@ export function WhySplit({
   media: ReactNode;
 }) {
   const tones = {
-    gold: "bg-(--pub-gold)/20 text-(--pub-ink)",
+    gold: "bg-(--pub-gold)/20 text-[#012360] dark:bg-(--pub-gold)/25 dark:text-[#f6ecd8]",
     brand: "bg-(--pub-brand) text-(--pub-on-brand)",
     muted: "bg-(--pub-muted) text-(--pub-ink)",
   };
@@ -193,7 +193,7 @@ export function PathwayGrid({
             key={item.to + item.label}
             to={item.to}
             className={cn(
-              "pub-soft-card flex min-h-24 flex-col items-center justify-center rounded-2xl border border-(--pub-line) bg-white px-3 py-5 text-center",
+              "pub-soft-card flex min-h-24 flex-col items-center justify-center rounded-2xl border border-(--pub-line) bg-white px-3 py-5 text-center dark:bg-[#152033] dark:border-white/10",
               i % 2 === 0 ? "pub-bounce" : "pub-bounce-b",
             )}
             style={{ animationDelay: `${(i % 4) * 0.15}s` }}
@@ -234,7 +234,7 @@ export function QuoteSlider({
       <div className="mx-auto max-w-2xl text-center">
         <div
           key={index}
-          className="pub-bounce-in rounded-4xl border border-(--pub-line) bg-white px-6 py-10 shadow-[0_22px_50px_-32px_rgba(1,35,96,0.35)] sm:px-10"
+          className="pub-bounce-in rounded-4xl border border-(--pub-line) bg-white px-6 py-10 shadow-[0_22px_50px_-32px_rgba(1,35,96,0.35)] dark:border-white/10 dark:bg-[#152033] dark:shadow-[0_22px_50px_-32px_rgba(0,0,0,0.55)] sm:px-10"
         >
           <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-(--pub-brand) font-display text-xl font-bold text-(--pub-on-brand)">
             {(slide.attribution[0] || "L").toUpperCase()}
@@ -257,7 +257,7 @@ export function QuoteSlider({
               onClick={() =>
                 setIndex((i) => (i - 1 + safe.length) % safe.length)
               }
-              className="flex size-9 items-center justify-center rounded-full border border-(--pub-line) bg-white text-(--pub-ink) transition hover:bg-(--pub-muted)"
+              className="flex size-9 items-center justify-center rounded-full border border-(--pub-line) bg-white text-(--pub-ink) transition hover:bg-(--pub-muted) dark:border-white/10 dark:bg-[#152033]"
             >
               <ChevronLeft className="size-4" />
             </button>
@@ -281,7 +281,7 @@ export function QuoteSlider({
               type="button"
               aria-label="Next quote"
               onClick={() => setIndex((i) => (i + 1) % safe.length)}
-              className="flex size-9 items-center justify-center rounded-full border border-(--pub-line) bg-white text-(--pub-ink) transition hover:bg-(--pub-muted)"
+              className="flex size-9 items-center justify-center rounded-full border border-(--pub-line) bg-white text-(--pub-ink) transition hover:bg-(--pub-muted) dark:border-white/10 dark:bg-[#152033]"
             >
               <ChevronRight className="size-4" />
             </button>
@@ -343,7 +343,7 @@ export function GhostPill({
   return (
     <Link
       to={to}
-      className="inline-flex items-center rounded-full border border-(--pub-line) bg-white px-5 py-2.5 text-sm font-semibold text-(--pub-ink) transition hover:border-(--pub-brand)/30 hover:bg-(--pub-muted)"
+      className="inline-flex items-center rounded-full border border-(--pub-line) bg-white px-5 py-2.5 text-sm font-semibold text-(--pub-ink) transition hover:border-(--pub-brand)/30 hover:bg-(--pub-muted) dark:border-white/12 dark:bg-white/10"
     >
       {children}
     </Link>

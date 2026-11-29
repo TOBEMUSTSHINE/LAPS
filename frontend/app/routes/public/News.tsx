@@ -60,11 +60,11 @@ export default function News() {
                   </div>
                 )}
               </Link>
-              <div className="pub-bounce absolute bottom-4 left-4 max-w-56 rounded-2xl border border-(--pub-line) bg-white/95 p-3 shadow-lg backdrop-blur">
+              <div className="pub-bounce absolute bottom-4 left-4 max-w-56 rounded-2xl border border-(--pub-line) bg-white/95 p-3 shadow-lg backdrop-blur dark:border-white/12 dark:bg-[#0f172a]/92">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-(--pub-gold)">
                   Featured · {formatWhen(lead.publishedAt || lead.createdAt)}
                 </p>
-                <p className="mt-1 line-clamp-2 text-xs font-semibold text-(--pub-ink)">
+                <p className="mt-1 line-clamp-2 text-xs font-semibold text-[#012360] dark:text-[#eef3fb]">
                   {lead.title}
                 </p>
               </div>
@@ -179,7 +179,7 @@ export default function News() {
               <Link
                 key={article._id}
                 to={`/news/${article.slug}`}
-                className="pub-soft-card overflow-hidden rounded-3xl border border-(--pub-line) bg-(--pub-muted)/40"
+                className="pub-soft-card overflow-hidden rounded-3xl border border-(--pub-line) bg-white/70 dark:border-white/10 dark:bg-white/[0.04]"
               >
                 {article.coverUrl ? (
                   <div className="overflow-hidden">

@@ -83,7 +83,7 @@ export default function NewsDetail() {
             {story.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full bg-(--pub-muted) px-3 py-1 text-xs font-semibold text-(--pub-ink)"
+                className="rounded-full bg-(--pub-muted) px-3 py-1 text-xs font-semibold text-(--pub-ink) dark:bg-white/10 dark:text-[#eef3fb]"
               >
                 {tag}
               </span>

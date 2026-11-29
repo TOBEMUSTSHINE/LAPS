@@ -792,7 +792,9 @@ export default function PublicStyles() {
         overflow: hidden;
       }
       .dark .pub-showcase-frame {
-        background: rgba(255, 255, 255, 0.04);
+        background: #121a28;
+        border-color: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 28px 60px -32px rgba(0, 0, 0, 0.55);
       }
       @keyframes pub-underline {
         from { transform: rotate(-1.2deg) scaleX(0); opacity: 0; }
