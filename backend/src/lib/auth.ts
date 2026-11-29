@@ -97,7 +97,9 @@ export const auth = betterAuth({
   advanced: {
     useSecureCookies: process.env.NODE_ENV === "production",
     defaultCookieAttributes: {
-      sameSite: "lax",
+      // Cross-origin frontend/backend (e.g. vercel.app -> onrender.com) needs
+      // SameSite=None in production so session cookies are sent on API calls.
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
     },
