@@ -85,6 +85,9 @@ app.use(
       return callback(null, false);
     },
     credentials: true,
+    // Required so the SPA can read Better Auth's bearer token header
+    // after cross-origin sign-in (iOS WebKit blocks third-party cookies).
+    exposedHeaders: ["set-auth-token"],
   }),
 );
 

@@ -17,7 +17,8 @@ import { useCallback, useEffect, useState } from "react";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { authClient } from "@/lib/auth-client";
-import { useSessionGate } from "@/lib/use-session-gate";
+import { seedSessionGateCache, useSessionGate } from "@/lib/use-session-gate";
+import { setAuthToken } from "@/lib/auth-token";
 import { Link, useNavigate, Navigate, useSearchParams } from "react-router";
 import { loginSchema } from "@/components/auth/login.schema";
 import BrandLogo from "@/components/global/BrandLogo";
@@ -121,13 +122,17 @@ const Login = () => {
         rememberMe: data.rememberMe,
       },
       {
-        onSuccess: async () => {
+        onSuccess: async (ctx) => {
+          // Capture bearer immediately — iOS WebKit may ignore Set-Cookie.
+          const headerToken = ctx.response.headers.get("set-auth-token");
+          if (headerToken) setAuthToken(headerToken);
           try {
             await enforceSingleDevice();
           } catch {
             // Older sessions still sign in if single-device enforcement is unavailable.
           }
           const next = await authClient.getSession();
+          if (next.data) seedSessionGateCache(next.data);
           const role = next.data?.user.role;
           const name = next.data?.user.name || "";
           playWelcomeChime();

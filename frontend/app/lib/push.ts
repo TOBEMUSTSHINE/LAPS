@@ -1,4 +1,5 @@
 import { API_URL } from "@/lib/api";
+import { withAuth } from "@/lib/auth-token";
 
 const SW_PATH = "/sw.js";
 
@@ -26,9 +27,10 @@ export async function registerLapsServiceWorker() {
 }
 
 export async function getVapidPublicKey() {
-  const res = await fetch(`${API_URL}/notifications/vapid-public-key`, {
-    credentials: "include",
-  });
+  const res = await fetch(
+    `${API_URL}/notifications/vapid-public-key`,
+    withAuth(),
+  );
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
     throw new Error(body.message || "Push is not available");
@@ -60,15 +62,17 @@ export async function subscribeToPush(): Promise<PushSubscription> {
   }
 
   const json = sub.toJSON();
-  const res = await fetch(`${API_URL}/notifications/push/subscribe`, {
-    method: "POST",
-    credentials: "include",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      endpoint: json.endpoint,
-      keys: json.keys,
+  const res = await fetch(
+    `${API_URL}/notifications/push/subscribe`,
+    withAuth({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        endpoint: json.endpoint,
+        keys: json.keys,
+      }),
     }),
-  });
+  );
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
     throw new Error(body.message || "Could not save push subscription");
@@ -83,12 +87,14 @@ export async function unsubscribeFromPush() {
   if (!sub) return;
   const endpoint = sub.endpoint;
   await sub.unsubscribe().catch(() => undefined);
-  await fetch(`${API_URL}/notifications/push/subscribe`, {
-    method: "DELETE",
-    credentials: "include",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ endpoint }),
-  }).catch(() => undefined);
+  await fetch(
+    `${API_URL}/notifications/push/subscribe`,
+    withAuth({
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ endpoint }),
+    }),
+  ).catch(() => undefined);
 }
 
 export async function currentPushPermission(): Promise<NotificationPermission | "unsupported"> {

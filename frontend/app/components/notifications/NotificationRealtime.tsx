@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
-import { socket } from "@/lib/socket";
+import { connectSocket, socket } from "@/lib/socket";
 import {
   installSoundUnlockGesture,
   playNotificationSound,
@@ -49,7 +49,7 @@ export default function NotificationRealtime({ userId }: { userId?: string }) {
   useEffect(() => {
     if (!userId) return;
 
-    if (!socket.connected) socket.connect();
+    connectSocket();
 
     const eventName = `new_notification_${userId}`;
     const onNotify = (payload?: Payload) => {

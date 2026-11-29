@@ -1,3 +1,4 @@
+import { withAuth } from "@/lib/auth-token";
 import type {
   PaginatedResponse,
   Role,
@@ -69,9 +70,7 @@ export const getUsers = async (params: {
     query.set("academicLevel", params.academicLevel);
   }
 
-  const res = await fetch(`${API_URL}/users?${query}`, {
-    credentials: "include", // Important for Better Auth cookies
-  });
+  const res = await fetch(`${API_URL}/users?${query}`, withAuth());
 
   if (!res.ok) throw new Error("Failed");
 
@@ -80,9 +79,7 @@ export const getUsers = async (params: {
 
 export const getUserStats = async (role: Role | "staff" = "student") => {
   const query = new URLSearchParams({ role }).toString();
-  const res = await fetch(`${API_URL}/users/stats?${query}`, {
-    credentials: "include",
-  });
+  const res = await fetch(`${API_URL}/users/stats?${query}`, withAuth());
   if (!res.ok) throw new Error("Failed to load user stats");
   return res.json() as Promise<UserStats>;
 };
@@ -94,14 +91,16 @@ interface UpdateUserParams {
 
 // /update/:id
 export const updateUser = async ({ userId, userData }: UpdateUserParams) => {
-  const res = await fetch(`${API_URL}/users/update/${userId}`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(userData),
-    credentials: "include", // Important for Better Auth cookies
-  });
+  const res = await fetch(
+    `${API_URL}/users/update/${userId}`,
+    withAuth({
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userData),
+    }),
+  );
 
   if (!res.ok) {
     const error = await res.json();
@@ -116,25 +115,29 @@ export const createActityLog = async (data: {
   action: string;
   details?: string;
 }) => {
-  const res = await fetch(`${API_URL}/activity-logs/create`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-    credentials: "include", // Important for Better Auth cookies
-  });
+  const res = await fetch(
+    `${API_URL}/activity-logs/create`,
+    withAuth({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    }),
+  );
   if (!res.ok) throw new Error("Failed to create activity log");
   return res.json();
 };
 
 export const deleteFile = async ({ file }: { file: string }) => {
-  const res = await fetch(`${API_URL}/uploadthing/delete`, {
-    method: "DELETE",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ fileUrl: file }),
-    credentials: "include", // Important for Better Auth cookies
-  });
+  const res = await fetch(
+    `${API_URL}/uploadthing/delete`,
+    withAuth({
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ fileUrl: file }),
+    }),
+  );
 
   if (!res.ok) {
     const error = await res.json();
@@ -153,9 +156,7 @@ export const getActivityLogs = async (params: {
     limit: (params.limit || 10).toString(),
   }).toString();
 
-  const res = await fetch(`${API_URL}/activity-logs?${query}`, {
-    credentials: "include", // Important for Better Auth cookies
-  });
+  const res = await fetch(`${API_URL}/activity-logs?${query}`, withAuth());
 
   if (!res.ok) throw new Error("Failed to fetch activity logs");
 
@@ -163,9 +164,7 @@ export const getActivityLogs = async (params: {
 };
 
 export const getUserById = async (userId: string) => {
-  const res = await fetch(`${API_URL}/users/profile/${userId}`, {
-    credentials: "include",
-  });
+  const res = await fetch(`${API_URL}/users/profile/${userId}`, withAuth());
   if (!res.ok) throw new Error("Failed to fetch user");
   return res.json();
 };
@@ -232,18 +231,19 @@ export const reviewLevelChange = (
   });
 
 export const fetchNotifications = async () => {
-  const res = await fetch(`${API_URL}/notifications?limit=50`, {
-    credentials: "include",
-  });
+  const res = await fetch(
+    `${API_URL}/notifications?limit=50`,
+    withAuth(),
+  );
   if (!res.ok) throw new Error("Failed to fetch notifications");
   return res.json(); // Expected response: { notifications:[], unreadCount: 0 }
 };
 
 export const markAsRead = async (id: string) => {
-  const res = await fetch(`${API_URL}/notifications/${id}/read`, {
-    method: "POST",
-    credentials: "include",
-  });
+  const res = await fetch(
+    `${API_URL}/notifications/${id}/read`,
+    withAuth({ method: "POST" }),
+  );
   if (!res.ok) throw new Error("Failed to mark as read");
   return res.json();
 };
@@ -272,11 +272,13 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (init.body && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
-  const res = await fetch(`${API_URL}${path}`, {
-    ...init,
-    headers,
-    credentials: "include",
-  });
+  const res = await fetch(
+    `${API_URL}${path}`,
+    withAuth({
+      ...init,
+      headers,
+    }),
+  );
   if (!res.ok) {
     let message = "Request failed";
     try {

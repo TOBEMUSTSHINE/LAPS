@@ -3,6 +3,7 @@ import {
   generateUploadButton,
   generateUploadDropzone,
 } from "@uploadthing/react";
+import { withAuth } from "@/lib/auth-token";
 
 /** VITE_API_URL is usually `http://host:port/api` — don't append `/api` twice. */
 function resolveUploadthingUrl() {
@@ -23,7 +24,7 @@ function requestUrl(input: RequestInfo | URL): string {
 }
 
 /**
- * Cookies are only needed for our API (better-auth session).
+ * Cookies/Bearer are only needed for our API (better-auth session).
  * UploadThing ingest hosts return ACAO: * and reject credentials: "include".
  */
 const uploadFetch: typeof fetch = (input, init) => {
@@ -31,12 +32,16 @@ const uploadFetch: typeof fetch = (input, init) => {
   const isOurApi =
     url.startsWith(uploadUrl) ||
     url.includes("/api/uploadthing") ||
-    url.startsWith("/") ;
+    url.startsWith("/");
 
-  return fetch(input, {
-    ...init,
-    credentials: isOurApi ? "include" : "omit",
-  });
+  if (!isOurApi) {
+    return fetch(input, {
+      ...init,
+      credentials: "omit",
+    });
+  }
+
+  return fetch(input, withAuth(init));
 };
 
 export const UploadButton = generateUploadButton({

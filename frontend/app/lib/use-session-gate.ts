@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import { clearAuthToken } from "@/lib/auth-token";
 
 type SessionData = NonNullable<ReturnType<typeof authClient.useSession>["data"]>;
 
@@ -90,8 +91,15 @@ export function useSessionGate() {
   };
 }
 
+/** Seed the gate right after sign-in so protected layouts don't bounce to /login. */
+export function seedSessionGateCache(session: SessionData | null) {
+  cachedSession = session;
+  resolvedOnce = true;
+}
+
 /** Call after logout so the next visit re-runs the auth gate. */
 export function clearSessionGateCache() {
   cachedSession = null;
   resolvedOnce = false;
+  clearAuthToken();
 }

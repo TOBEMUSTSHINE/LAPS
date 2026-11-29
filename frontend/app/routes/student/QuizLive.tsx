@@ -12,7 +12,7 @@ import {
 } from "@/lib/api";
 import { queryError } from "@/components/laps/format";
 import { DashCard, DashPage, PageHeader, StatusPill } from "@/components/dashboard/shell";
-import { socket } from "@/lib/socket";
+import { connectSocket, socket } from "@/lib/socket";
 import { cn } from "@/lib/utils";
 import type { QuizLiveSession, QuizPublicQuestion } from "@/types";
 
@@ -55,7 +55,7 @@ export default function QuizLive() {
 
   useEffect(() => {
     if (!id) return;
-    if (!socket.connected) socket.connect();
+    connectSocket();
     socket.emit("quiz:join_competition", { competitionId: id });
 
     const onAny = async () => {

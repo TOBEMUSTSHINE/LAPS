@@ -1,7 +1,7 @@
 import { betterAuth } from "better-auth";
 import { APIError, createAuthMiddleware, isAPIError } from "better-auth/api";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
-import { admin } from "better-auth/plugins";
+import { admin, bearer } from "better-auth/plugins";
 import {
   normalizeNigerianPhone,
   phoneKeyFromInput,
@@ -117,6 +117,9 @@ export const auth = betterAuth({
     },
   },
   plugins: [
+    // Bearer tokens survive iOS Safari ITP when SPA + API are cross-origin
+    // (cookies with SameSite=None are still blocked as third-party on WebKit).
+    bearer(),
     admin({
       defaultRole: "student",
       adminRole: ["admin", "superadmin"],

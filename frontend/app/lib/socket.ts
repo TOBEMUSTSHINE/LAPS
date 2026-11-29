@@ -1,4 +1,5 @@
 import { io } from "socket.io-client";
+import { getAuthToken } from "@/lib/auth-token";
 
 function resolveSocketUrl() {
   if (import.meta.env.VITE_SOCKET_URL) {
@@ -14,3 +15,10 @@ export const socket = io(SOCKET_URL, {
   withCredentials: true,
   autoConnect: false,
 });
+
+/** Attach bearer token (iOS cookie fallback) before connecting. */
+export function connectSocket() {
+  const token = getAuthToken();
+  socket.auth = token ? { token } : {};
+  if (!socket.connected) socket.connect();
+}

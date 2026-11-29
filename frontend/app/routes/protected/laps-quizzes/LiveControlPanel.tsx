@@ -11,7 +11,7 @@ import {
   listCompetitions,
 } from "@/lib/api";
 import { queryError } from "@/components/laps/format";
-import { socket } from "@/lib/socket";
+import { connectSocket, socket } from "@/lib/socket";
 import type { QuizCompetition, QuizLiveSession } from "@/types";
 
 export default function LiveControlPanel({
@@ -63,7 +63,7 @@ export default function LiveControlPanel({
 
   useEffect(() => {
     if (!competitionId) return;
-    if (!socket.connected) socket.connect();
+    connectSocket();
     socket.emit("quiz:join_competition", { competitionId });
     const refresh = () => {
       void client.invalidateQueries({

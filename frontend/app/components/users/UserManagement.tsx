@@ -6,7 +6,7 @@ import { getUsers, getUserStats } from "@/lib/api";
 import GlobalSearch from "@/components/global/GlobalSearch";
 import CustomPagination from "@/components/global/CustomPagination";
 import CreateUserModal from "./CreateUserModal";
-import { socket } from "@/lib/socket";
+import { connectSocket, socket } from "@/lib/socket";
 import { DetailsSheet } from "./DetailsSheet";
 import StatsCards from "@/components/global/StatsCards";
 import {
@@ -94,7 +94,7 @@ const UserManagement = ({ role, title, description }: UserManagementProps) => {
   const refetchStats = rosterStats.refetch;
 
   useEffect(() => {
-    if (!socket.connected) socket.connect();
+    connectSocket();
     const handleUpdate = () => {
       refetch();
       void refetchStats();

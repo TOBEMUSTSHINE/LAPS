@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { getQuizDisplay } from "@/lib/api";
-import { socket } from "@/lib/socket";
+import { connectSocket, socket } from "@/lib/socket";
 import { cn } from "@/lib/utils";
 import type { QuizLeaderboardEntry, QuizPublicQuestion } from "@/types";
 
@@ -38,7 +38,7 @@ export default function QuizDisplay() {
 
   useEffect(() => {
     if (!code) return;
-    if (!socket.connected) socket.connect();
+    connectSocket();
     socket.emit("quiz:join_display", code.toUpperCase());
 
     const apply = (payload: any) => {
