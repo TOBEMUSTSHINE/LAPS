@@ -21,6 +21,7 @@
     "typescript": "^5"
   },
   "dependencies": {
+    "@napi-rs/canvas": "^0.1.77",
     "@better-auth/mongo-adapter": "^1.5.3",
     "@types/cookie-parser": "^1.4.10",
     "@types/cors": "^2.8.19",

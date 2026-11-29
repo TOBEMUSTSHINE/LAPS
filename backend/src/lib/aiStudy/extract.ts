@@ -1,5 +1,4 @@
 import mammoth from "mammoth";
-import { PDFParse } from "pdf-parse";
 import type { IExtractionMeta } from "../../models/aiStudyMaterial";
 
 export type ExtractedPage = {
@@ -157,8 +156,13 @@ function resolveKind(input: {
 }
 
 async function extractViaPdfParse(buffer: Buffer): Promise<ExtractionResult> {
-  const parser = new PDFParse({ data: buffer });
+  let parser:
+    | { getText: () => Promise<any>; destroy: () => Promise<void> }
+    | undefined;
   try {
+    // Lazy-load pdf parser so runtime-only PDF engine issues do not crash app boot.
+    const { PDFParse } = await import("pdf-parse");
+    parser = new PDFParse({ data: buffer });
     const result = await parser.getText();
     const pages = (result.pages ?? [])
       .map((page) => ({
@@ -206,8 +210,23 @@ async function extractViaPdfParse(buffer: Buffer): Promise<ExtractionResult> {
       meta: metaFromPages(pages, "pdf_text", [], confidence),
       combinedText: combinedFromPages(pages),
     };
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "PDF parser unavailable";
+    return {
+      pages: [],
+      meta: metaFromPages(
+        [],
+        "pdf_text",
+        [
+          `PDF extraction unavailable (${message}). Try DOCX/text source, or ensure PDF runtime dependencies are installed on the server.`,
+        ],
+        "low",
+      ),
+      combinedText: "",
+    };
   } finally {
-    await parser.destroy().catch(() => undefined);
+    await parser?.destroy().catch(() => undefined);
   }
 }
 
