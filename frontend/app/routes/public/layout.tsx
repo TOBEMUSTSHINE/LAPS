@@ -175,13 +175,12 @@ export default function PublicLayout() {
                 </DialogTrigger>
                 <DialogContent
                   showCloseButton
-                  className="pub-menu-modal animate-none! gap-0 overflow-hidden rounded-[1.75rem] border border-(--pub-line) bg-white p-0 shadow-[0_32px_80px_-28px_rgba(1,35,96,0.55)] data-[state=open]:zoom-in-100! data-[state=closed]:zoom-out-100! **:data-[slot=dialog-close]:rounded-full **:data-[slot=dialog-close]:bg-[#c9d7ec] **:data-[slot=dialog-close]:text-[#012360] **:data-[slot=dialog-close]:hover:bg-[#b7c9e3]"
-                  style={{
-                    backgroundImage: `linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(248,250,252,0.78) 45%, rgba(255,255,255,0.88) 100%), url("${OYO_MAP_BG}")`,
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                    backgroundRepeat: "no-repeat",
-                  }}
+                  className="pub-menu-modal animate-none! gap-0 overflow-hidden rounded-[1.75rem] border border-(--pub-line) bg-white p-0 shadow-[0_32px_80px_-28px_rgba(1,35,96,0.55)] data-[state=open]:zoom-in-100! data-[state=closed]:zoom-out-100!"
+                  style={
+                    {
+                      ["--pub-menu-map" as string]: `url("${OYO_MAP_BG}")`,
+                    } as CSSProperties
+                  }
                 >
                   <DialogTitle className="sr-only">Navigate LAPS</DialogTitle>
 
@@ -235,7 +234,7 @@ export default function PublicLayout() {
                     </div>
 
                     <div className="pub-hub-core pub-menu-link relative z-10 flex w-41 flex-col items-center px-3 py-3 text-center sm:w-51 sm:px-4 sm:py-3.5">
-                      <span className="rounded-full bg-[rgba(13,53,125,0.08)] px-2 py-0.5 font-mono text-[9px] font-medium tracking-tight text-(--pub-brand)">
+                      <span className="rounded-full bg-[rgba(13,53,125,0.08)] px-2 py-0.5 font-mono text-[9px] font-medium tracking-tight text-(--pub-brand) dark:bg-white/10 dark:text-[#93c5fd]">
                         {"{laps}"}
                       </span>
                       <h2 className="mt-2 font-display text-[0.95rem] font-bold leading-snug tracking-tight text-(--pub-ink) sm:text-[1.1rem]">
@@ -253,7 +252,7 @@ export default function PublicLayout() {
                           <Link
                             to="/login"
                             onClick={() => setMenuOpen(false)}
-                            className="inline-flex h-7 items-center justify-center gap-1.5 rounded-full border border-[#012360]/20 bg-[#c9d7ec] px-3.5 text-[11px] font-semibold text-[#012360] transition hover:bg-[#b7c9e3] sm:h-8 sm:px-4"
+                            className="pub-hub-login inline-flex h-7 items-center justify-center gap-1.5 rounded-full border border-[#012360]/20 bg-[#c9d7ec] px-3.5 text-[11px] font-semibold text-[#012360] transition hover:bg-[#b7c9e3] sm:h-8 sm:px-4"
                           >
                             <KeyRound className="size-3.5" strokeWidth={2} />
                             Login

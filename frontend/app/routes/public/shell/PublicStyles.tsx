@@ -822,6 +822,13 @@ export default function PublicStyles() {
         height: min(72vh, 30rem) !important;
         max-height: min(72vh, 30rem) !important;
         transition: none !important;
+        background-color: #ffffff !important;
+        background-image:
+          linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(248,250,252,0.78) 45%, rgba(255,255,255,0.88) 100%),
+          var(--pub-menu-map) !important;
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
         /* Kill shadcn zoom/fade so they don't fight the bounce */
         --tw-enter-scale: 1 !important;
         --tw-exit-scale: 1 !important;
@@ -832,8 +839,14 @@ export default function PublicStyles() {
         --pub-ink: #eef3fb;
         --pub-grey: #b6c2d4;
         --pub-line: rgba(255, 255, 255, 0.14);
-        --pub-brand: #0a2f6e;
-        --pub-brand-deep: #16448f;
+        --pub-brand: #93c5fd;
+        --pub-brand-deep: #60a5fa;
+        background-color: #0f172a !important;
+        background-image:
+          linear-gradient(180deg, rgba(15,23,42,0.94) 0%, rgba(15,23,42,0.86) 45%, rgba(15,23,42,0.92) 100%),
+          var(--pub-menu-map) !important;
+        border-color: rgba(255, 255, 255, 0.12) !important;
+        box-shadow: 0 32px 80px -28px rgba(0, 0, 0, 0.7) !important;
       }
       /* Close control above hub stage (stage is z-10 and fills the modal) */
       .pub-menu-modal[data-slot="dialog-content"] [data-slot="dialog-close"] {
@@ -849,12 +862,29 @@ export default function PublicStyles() {
       .pub-menu-modal[data-slot="dialog-content"] [data-slot="dialog-close"]:hover {
         background: #b7c9e3 !important;
       }
+      .dark .pub-menu-modal[data-slot="dialog-content"] [data-slot="dialog-close"] {
+        background: rgba(255, 255, 255, 0.12) !important;
+        color: #eef3fb !important;
+      }
+      .dark .pub-menu-modal[data-slot="dialog-content"] [data-slot="dialog-close"]:hover {
+        background: rgba(255, 255, 255, 0.2) !important;
+      }
       .pub-menu-modal .pub-hub-join {
         background-color: #012360 !important;
         color: #ffffff !important;
       }
       .dark .pub-menu-modal .pub-hub-join {
-        background-color: #0a2f6e !important;
+        background-color: #2563eb !important;
+      }
+      .pub-menu-modal .pub-hub-login {
+        border-color: rgba(1, 35, 96, 0.2) !important;
+        background: #c9d7ec !important;
+        color: #012360 !important;
+      }
+      .dark .pub-menu-modal .pub-hub-login {
+        border-color: rgba(255, 255, 255, 0.16) !important;
+        background: rgba(255, 255, 255, 0.1) !important;
+        color: #eef3fb !important;
       }
       /* Tablet: same 98% width band */
       @media (min-width: 640px) and (max-width: 1023.98px) {
@@ -957,6 +987,14 @@ export default function PublicStyles() {
           0 14px 32px -16px rgba(1, 35, 96, 0.28);
         backdrop-filter: blur(8px);
       }
+      .dark .pub-hub-core {
+        border-color: rgba(255, 255, 255, 0.14);
+        background: rgba(21, 32, 51, 0.96);
+        box-shadow:
+          0 1px 2px rgba(0, 0, 0, 0.2),
+          0 14px 32px -16px rgba(0, 0, 0, 0.55);
+        color: #eef3fb;
+      }
       .pub-hub-side {
         position: absolute;
         top: 50%;
@@ -990,10 +1028,18 @@ export default function PublicStyles() {
         border-radius: 999px;
         border: 1px solid rgba(255, 255, 255, 0.95);
         background: #fff;
+        color: var(--pub-brand);
         box-shadow:
           0 1px 2px rgba(1, 35, 96, 0.06),
           0 8px 18px -8px rgba(1, 35, 96, 0.32);
         transition: box-shadow 180ms ease, transform 180ms ease;
+      }
+      .dark .pub-hub-node-icon {
+        border-color: rgba(255, 255, 255, 0.16);
+        background: #152033;
+        box-shadow:
+          0 1px 2px rgba(0, 0, 0, 0.25),
+          0 8px 18px -8px rgba(0, 0, 0, 0.5);
       }
       .pub-hub-node-label {
         max-width: 3.3rem;
@@ -1007,6 +1053,10 @@ export default function PublicStyles() {
         overflow: hidden;
         text-overflow: ellipsis;
       }
+      .dark .pub-hub-node-label {
+        color: #eef3fb;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      }
       .pub-hub-node:hover {
         transform: translateY(-1px);
       }
@@ -1014,6 +1064,11 @@ export default function PublicStyles() {
         box-shadow:
           0 2px 4px rgba(1, 35, 96, 0.08),
           0 12px 22px -8px rgba(1, 35, 96, 0.38);
+      }
+      .dark .pub-hub-node:hover .pub-hub-node-icon {
+        box-shadow:
+          0 2px 4px rgba(0, 0, 0, 0.3),
+          0 12px 22px -8px rgba(0, 0, 0, 0.55);
       }
       .pub-hub-node-active .pub-hub-node-icon {
         outline: 2px solid var(--pub-gold);

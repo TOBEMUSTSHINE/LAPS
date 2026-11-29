@@ -13,6 +13,7 @@ const normalizeQuestions = (input: unknown) => {
     if (!raw || typeof raw !== "object") return null;
     const prompt = (raw as { prompt?: unknown }).prompt;
     const options = (raw as { options?: unknown }).options;
+    
     const correctIndex = Number((raw as { correctIndex?: unknown }).correctIndex);
     const points = Number((raw as { points?: unknown }).points ?? 1);
     if (typeof prompt !== "string" || !prompt.trim()) return null;
