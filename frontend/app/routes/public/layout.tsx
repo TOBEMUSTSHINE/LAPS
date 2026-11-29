@@ -167,7 +167,7 @@ export default function PublicLayout() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="inline-flex size-9 shrink-0 rounded-full border border-(--pub-line) bg-white text-(--pub-ink) shadow-sm lg:hidden"
+                    className="inline-flex size-9 shrink-0 rounded-full border border-(--pub-line) bg-white text-(--pub-ink) shadow-sm dark:bg-white/10 dark:text-(--pub-ink) lg:hidden"
                     aria-label="Open menu"
                   >
                     <Menu className="size-4" />

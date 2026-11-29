@@ -151,12 +151,16 @@ export default function ArticleComposer({
         <Textarea
           id="article-body"
           value={form.body}
-          placeholder="Full article copy"
+          placeholder="Full article copy. Wrap key phrases in *asterisks* for yellow emphasis."
           className="min-h-40 rounded-2xl border-0 bg-[#F4F6F9] dark:bg-white/5"
           onChange={(event) =>
             setForm((current) => ({ ...current, body: event.target.value }))
           }
         />
+        <p className="text-[11px] text-muted-foreground">
+          Tip: use <span className="font-semibold text-[#C8890A]">*like this*</span>{" "}
+          around words or short phrases that should stand out in gold.
+        </p>
       </div>
 
       <Button
