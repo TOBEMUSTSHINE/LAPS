@@ -399,13 +399,14 @@ function UploadDialog({
             <div
               className={cn(
                 "ai-upload-zone",
-                form.fileUrl && "border-solid border-emerald-200 bg-emerald-50/40",
+                form.fileUrl &&
+                  "border-solid border-emerald-200 bg-emerald-50/40 dark:border-emerald-400/30 dark:bg-emerald-500/10",
               )}
             >
               {form.fileUrl ? (
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex size-11 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
+                    <span className="flex size-11 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
                       <FileText className="size-5" />
                     </span>
                     <div className="min-w-0">
@@ -962,7 +963,7 @@ export default function LapsAiStudy() {
                   {awaitingItem?.title || "Nothing pending"}
                 </p>
               </div>
-              <span className="rounded-full bg-[color-mix(in_oklab,var(--ai-gold)_22%,white)] px-1.5 py-0.5 text-[10px] font-bold text-[#7a5308]">
+              <span className="rounded-full bg-(--ai-gold-chip-bg) px-1.5 py-0.5 text-[10px] font-bold text-(--ai-gold-chip-ink)">
                 {counts.review > 0 ? `+${counts.review}` : "0"}
               </span>
             </div>
@@ -1128,7 +1129,7 @@ export default function LapsAiStudy() {
                     )}
                     <Button
                       size="sm"
-                      className="h-8 rounded-full bg-(--ai-gold) px-3 text-xs font-bold text-(--ai-ink) hover:bg-(--ai-gold-deep)"
+                      className="h-8 rounded-full bg-(--ai-gold) px-3 text-xs font-bold text-[#012360] hover:bg-(--ai-gold-deep)"
                       onClick={() => reprocess.mutate(selected._id)}
                       disabled={reprocess.isPending || remove.isPending}
                     >
@@ -1138,7 +1139,7 @@ export default function LapsAiStudy() {
                     <Button
                       size="sm"
                       variant="outline"
-                      className="h-8 rounded-full border-rose-200 px-3 text-xs font-semibold text-rose-700 hover:bg-rose-50 hover:text-rose-800"
+                      className="h-8 rounded-full border-rose-200 px-3 text-xs font-semibold text-rose-700 hover:bg-rose-50 hover:text-rose-800 dark:border-rose-400/30 dark:text-rose-300 dark:hover:bg-rose-500/10 dark:hover:text-rose-200"
                       onClick={() => setDeleteTarget(selected)}
                       disabled={remove.isPending}
                     >
@@ -1148,7 +1149,9 @@ export default function LapsAiStudy() {
                   </div>
                 </div>
                 {selected.error ? (
-                  <p className="mt-2 text-[11px] text-rose-600">{selected.error}</p>
+                  <p className="mt-2 text-[11px] text-rose-600 dark:text-rose-300">
+                    {selected.error}
+                  </p>
                 ) : null}
               </div>
             ) : null}
@@ -1345,7 +1348,7 @@ export default function LapsAiStudy() {
                   <button
                     key={job._id}
                     type="button"
-                    className="flex w-full items-start justify-between gap-3 rounded-2xl bg-(--ai-soft) px-3 py-2.5 text-left transition hover:bg-[color-mix(in_oklab,var(--ai-ink)_10%,white)] dark:bg-white/5"
+                    className="flex w-full items-start justify-between gap-3 rounded-2xl bg-(--ai-soft) px-3 py-2.5 text-left transition hover:brightness-95 dark:hover:bg-white/10 dark:hover:brightness-100"
                     onClick={() => {
                       if (material?._id) setSelectedId(material._id);
                     }}
@@ -1358,7 +1361,7 @@ export default function LapsAiStudy() {
                         {formatWhen(job.createdAt)} · attempt {job.attempts}
                       </p>
                       {job.lastError ? (
-                        <p className="mt-1 line-clamp-1 text-[10px] text-rose-600">
+                        <p className="mt-1 line-clamp-1 text-[10px] text-rose-600 dark:text-rose-300">
                           {job.lastError}
                         </p>
                       ) : null}
@@ -1367,11 +1370,13 @@ export default function LapsAiStudy() {
                       className={cn(
                         "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold capitalize",
                         job.status === "done" &&
-                          "bg-emerald-50 text-emerald-700",
-                        job.status === "failed" && "bg-rose-50 text-rose-700",
-                        job.status === "running" && "bg-sky-50 text-sky-700",
+                          "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
+                        job.status === "failed" &&
+                          "bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300",
+                        job.status === "running" &&
+                          "bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300",
                         job.status === "pending" &&
-                          "bg-amber-50 text-amber-800",
+                          "bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-200",
                       )}
                     >
                       {job.status}
@@ -1489,12 +1494,13 @@ export default function LapsAiStudy() {
                           className={cn(
                             "shrink-0 rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide",
                             status === "ready" &&
-                              "bg-emerald-50 text-emerald-700",
-                            status === "failed" && "bg-rose-50 text-rose-700",
+                              "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
+                            status === "failed" &&
+                              "bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300",
                             status === "generating" &&
-                              "bg-sky-50 text-sky-700",
+                              "bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300",
                             (!status || status === "pending") &&
-                              "bg-amber-50 text-amber-800",
+                              "bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-200",
                           )}
                         >
                           {lessonBadge(status)}

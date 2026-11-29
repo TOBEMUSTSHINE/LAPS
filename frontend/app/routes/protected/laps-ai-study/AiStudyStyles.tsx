@@ -14,6 +14,24 @@ export default function AiStudyStyles() {
         --ai-muted: #5c6b82;
         --ai-card: #ffffff;
         --ai-shadow: 0 14px 32px -24px rgba(1, 35, 96, 0.4);
+        --ai-gold-chip-bg: color-mix(in oklab, #e8a317 22%, white);
+        --ai-gold-chip-ink: #7a5308;
+      }
+
+      /* Dark: lift ink/muted onto readable slate so every text-(--ai-*) stays clear */
+      .dark .ai-study-shell {
+        --ai-ink: #f1f5f9;
+        --ai-ink-deep: #e2e8f0;
+        --ai-secondary: #93c5fd;
+        --ai-blush: color-mix(in oklab, #f7e6ec 18%, #1e1520);
+        --ai-blush-ink: #f3c4d0;
+        --ai-soft: rgba(255, 255, 255, 0.08);
+        --ai-line: rgba(255, 255, 255, 0.12);
+        --ai-muted: #a8b6cb;
+        --ai-card: #111827;
+        --ai-shadow: 0 14px 32px -24px rgba(0, 0, 0, 0.55);
+        --ai-gold-chip-bg: color-mix(in oklab, #e8a317 28%, #1a1620);
+        --ai-gold-chip-ink: #f6d889;
       }
 
       .ai-study-shell.dash-page {
@@ -37,8 +55,9 @@ export default function AiStudyStyles() {
         box-shadow: 0 22px 40px -18px rgba(1, 35, 96, 0.38);
       }
       .dark .ai-hl-card {
-        border-color: rgba(255, 255, 255, 0.08);
-        background: color-mix(in oklab, #0b1a36 88%, white);
+        border-color: var(--ai-line);
+        background: color-mix(in oklab, #0b1528 82%, #1e293b);
+        box-shadow: var(--ai-shadow);
       }
 
       .ai-title {
@@ -47,7 +66,6 @@ export default function AiStudyStyles() {
         letter-spacing: -0.03em;
         color: var(--ai-ink);
       }
-      .dark .ai-title { color: #f8fafc; }
 
       .ai-rise {
         animation: ai-rise-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -97,24 +115,33 @@ export default function AiStudyStyles() {
         line-height: 1;
         text-transform: none;
       }
-      .dark .ai-date-pill strong { color: #e2e8f0; }
       .ai-date-pill[data-active="true"] {
-        background: var(--ai-ink);
+        background: #012360;
         color: rgba(255, 255, 255, 0.7);
         transform: translateY(-1px);
-        box-shadow: 0 10px 18px -12px color-mix(in oklab, var(--ai-ink) 70%, transparent);
+        box-shadow: 0 10px 18px -12px rgba(1, 35, 96, 0.7);
       }
       .ai-date-pill[data-active="true"] strong { color: #fff; }
+      .dark .ai-date-pill[data-active="true"] {
+        background: #2563eb;
+        color: rgba(255, 255, 255, 0.75);
+        box-shadow: 0 10px 18px -12px rgba(37, 99, 235, 0.55);
+      }
 
       .ai-cta {
         height: 2.5rem !important;
         border-radius: 999px !important;
-        background: var(--ai-ink) !important;
+        background: #012360 !important;
         color: #fff !important;
         font-weight: 700 !important;
-        box-shadow: 0 12px 24px -14px color-mix(in oklab, var(--ai-ink) 75%, transparent);
+        box-shadow: 0 12px 24px -14px rgba(1, 35, 96, 0.75);
       }
-      .ai-cta:hover { background: var(--ai-secondary) !important; }
+      .ai-cta:hover { background: #0d357d !important; }
+      .dark .ai-cta {
+        background: #2563eb !important;
+        box-shadow: 0 12px 24px -14px rgba(37, 99, 235, 0.55);
+      }
+      .dark .ai-cta:hover { background: #3b82f6 !important; }
 
       .ai-icon-btn {
         display: grid;
@@ -127,8 +154,9 @@ export default function AiStudyStyles() {
         color: var(--ai-muted);
       }
       .dark .ai-icon-btn {
-        background: rgba(255, 255, 255, 0.06);
-        border-color: rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.12);
+        color: var(--ai-muted);
       }
 
       .ai-pulse-card {
@@ -165,28 +193,41 @@ export default function AiStudyStyles() {
       }
 
       .ai-bar-active {
-        background: linear-gradient(180deg, var(--ai-secondary) 0%, var(--ai-ink) 100%);
+        background: linear-gradient(180deg, #0d357d 0%, #012360 100%);
+      }
+      .dark .ai-bar-active {
+        background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
       }
       .ai-bar-idle {
-        background: color-mix(in oklab, var(--ai-ink) 14%, white);
+        background: color-mix(in oklab, #012360 14%, white);
       }
-      .dark .ai-bar-idle { background: rgba(255, 255, 255, 0.12); }
+      .dark .ai-bar-idle { background: rgba(255, 255, 255, 0.14); }
 
       .ai-list-row {
         transition: background 160ms ease, transform 160ms ease;
       }
       .ai-list-row:hover { background: var(--ai-soft); }
       .ai-list-row[data-active="true"] {
-        background: color-mix(in oklab, var(--ai-ink) 8%, white);
+        background: color-mix(in oklab, #012360 8%, white);
       }
       .dark .ai-list-row:hover,
       .dark .ai-list-row[data-active="true"] {
-        background: rgba(255, 255, 255, 0.06);
+        background: rgba(255, 255, 255, 0.08);
       }
 
       .ai-tile-blush { background: var(--ai-blush); color: var(--ai-blush-ink); }
-      .ai-tile-gold { background: color-mix(in oklab, var(--ai-gold) 22%, white); color: #7a5308; }
-      .ai-tile-navy { background: color-mix(in oklab, var(--ai-ink) 8%, white); color: var(--ai-ink); }
+      .ai-tile-gold {
+        background: var(--ai-gold-chip-bg);
+        color: var(--ai-gold-chip-ink);
+      }
+      .ai-tile-navy {
+        background: color-mix(in oklab, #012360 8%, white);
+        color: #012360;
+      }
+      .dark .ai-tile-navy {
+        background: rgba(147, 197, 253, 0.14);
+        color: #dbeafe;
+      }
 
       .ai-progress-track {
         height: 0.35rem;
@@ -197,7 +238,10 @@ export default function AiStudyStyles() {
       .ai-progress-fill {
         height: 100%;
         border-radius: 999px;
-        background: linear-gradient(90deg, var(--ai-ink), var(--ai-secondary));
+        background: linear-gradient(90deg, #012360, #0d357d);
+      }
+      .dark .ai-progress-fill {
+        background: linear-gradient(90deg, #60a5fa, #2563eb);
       }
       .ai-progress-fill-gold {
         height: 100%;
@@ -344,6 +388,17 @@ export default function AiStudyStyles() {
         color: var(--ai-muted) !important;
         font-size: 0.7rem !important;
         margin-top: 0.35rem !important;
+      }
+      .dark .ai-modal-field,
+      .dark .ai-modal-field input,
+      .dark .ai-modal-field textarea,
+      .dark .ai-modal-body,
+      .dark .ai-modal-shell {
+        color: #e2e8f0;
+      }
+      .dark .ai-modal-body label,
+      .dark .ai-modal-body .text-muted-foreground {
+        color: #a8b6cb !important;
       }
 
       @keyframes ai-rise-in {
