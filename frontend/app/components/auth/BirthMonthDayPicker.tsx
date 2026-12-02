@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/dialog";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import {
-  BIRTHDAY_ANCHOR_YEAR,
   daysInMonth,
   encodeBirthdayMonthDay,
   formatBirthdayLabel,
@@ -36,8 +35,13 @@ const MONTH_NAMES = [
   "December",
 ] as const;
 
-function monthCells(month: number) {
-  const firstWeekday = new Date(BIRTHDAY_ANCHOR_YEAR, month - 1, 1).getDay();
+/**
+ * Lay out days using the current calendar year so weekdays match today
+ * (e.g. 2 Dec 2026 = Wednesday). Still allow Feb 29 via the leap-year
+ * day count used for birthday month/day validation.
+ */
+function monthCells(month: number, calendarYear: number) {
+  const firstWeekday = new Date(calendarYear, month - 1, 1).getDay();
   const total = daysInMonth(month);
   const cells: Array<number | null> = [];
   for (let i = 0; i < firstWeekday; i += 1) cells.push(null);
@@ -56,8 +60,12 @@ function CalendarGrid({
   tone?: "light" | "glass";
 }) {
   const parts = parseBirthdayParts(value);
+  const calendarYear = new Date().getFullYear();
   const [viewMonth, setViewMonth] = useState(() => parts?.month ?? 1);
-  const cells = useMemo(() => monthCells(viewMonth), [viewMonth]);
+  const cells = useMemo(
+    () => monthCells(viewMonth, calendarYear),
+    [viewMonth, calendarYear],
+  );
   const glass = tone === "glass";
 
   const selectDay = (day: number) => {
@@ -97,7 +105,7 @@ function CalendarGrid({
             glass ? "text-white" : "text-[#012360]",
           )}
         >
-          {MONTH_NAMES[viewMonth - 1]}
+          {MONTH_NAMES[viewMonth - 1]} {calendarYear}
         </p>
         <Button
           type="button"
@@ -245,7 +253,7 @@ export function BirthMonthDayPicker({
               Choose your birthday
             </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
-              Month and day only — no year needed.
+              Month and day only — the calendar uses this year’s weekdays.
             </DialogDescription>
           </DialogHeader>
 

@@ -82,9 +82,9 @@ export type RegisterStep = {
   subtitle: string;
   badge: string;
   fields: readonly (keyof RegisterFormValues)[];
-  /** Auto-advance as soon as valid (no debounce). */
+  /** @deprecated Cards advance only via Next — kept for step metadata compat. */
   immediate?: boolean;
-  /** Last card — submit instead of swipe. */
+  /** Last card — submit instead of Next. */
   final?: boolean;
   gradient: string;
 };

@@ -86,7 +86,8 @@ async function guardUploadedFile(
 
 export const uploadRouter = {
   signupAvatarUploader: f({
-    image: { maxFileSize: "2MB", maxFileCount: 1 },
+    // Phone camera JPEGs often exceed 2MB — match imageUploader ceiling.
+    image: { maxFileSize: "4MB", maxFileCount: 1 },
   })
     .middleware(async () => ({ purpose: "signup-avatar" as const }))
     .onUploadComplete(async ({ file }) => {

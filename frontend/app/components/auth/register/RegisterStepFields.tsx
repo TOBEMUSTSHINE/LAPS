@@ -257,13 +257,14 @@ export function RegisterStepFields({
         <input
           ref={fileRef}
           type="file"
-          accept="image/*"
+          accept="image/jpeg,image/png,image/webp"
           className="hidden"
           onChange={async (event) => {
             const file = event.target.files?.[0];
             if (!file) return;
-            onPreviewLocal(URL.createObjectURL(file));
             await startUpload([file]);
+            // Allow re-selecting the same file after a failed attempt.
+            event.target.value = "";
           }}
         />
         <Button
@@ -279,6 +280,9 @@ export function RegisterStepFields({
               ? "Change photo"
               : "Upload photo"}
         </Button>
+        <p className="text-center text-[11px] text-white/55">
+          JPEG, PNG, or WebP · max 4MB
+        </p>
         {errors.image ? (
           <p className="text-sm text-[#ffb4b4]">{errors.image.message}</p>
         ) : null}

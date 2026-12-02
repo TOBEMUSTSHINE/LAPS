@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ChevronLeft, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSessionGate } from "@/lib/use-session-gate";
 import { useUploadThing } from "@/lib/uploadthing";
+import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import {
   registerSchema,
@@ -31,21 +32,25 @@ export function meta() {
 }
 
 const EXIT_MS = 460;
+const SIGNUP_AVATAR_MAX_BYTES = 4 * 1024 * 1024;
+const SIGNUP_AVATAR_TYPES = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+]);
 
 export default function Register() {
   const navigate = useNavigate();
   const { session, isPending } = useSessionGate();
   const fileRef = useRef<HTMLInputElement>(null);
   const advancingRef = useRef(false);
-  /** After Back, hold auto-swipe until the user edits the card again. */
-  const holdAutoRef = useRef(false);
-  const holdSnapshotRef = useRef<string | null>(null);
   const [step, setStep] = useState(0);
-  const [exiting, setExiting] = useState(false);
+  const [exitDir, setExitDir] = useState<"forward" | "back" | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [shakePassword, setShakePassword] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);
+  const exiting = exitDir !== null;
 
   const form = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
@@ -70,11 +75,6 @@ export default function Register() {
   const imageUrl = form.watch("image");
   const current = REGISTER_STEPS[step]!;
 
-  const watchedFields = useWatch({
-    control: form.control,
-    name: [...current.fields] as (keyof RegisterFormValues)[],
-  });
-
   const { startUpload, isUploading } = useUploadThing("signupAvatarUploader", {
     onClientUploadComplete: (files) => {
       const url = files[0]?.ufsUrl || files[0]?.url;
@@ -88,7 +88,14 @@ export default function Register() {
       }
     },
     onUploadError: (err) => {
-      toast.error(err.message || "Could not upload photo");
+      form.setValue("image", "", { shouldValidate: true });
+      setPreview(null);
+      const raw = err.message || "Could not upload photo";
+      const message = /filesize|file size|too large/i.test(raw)
+        ? "Photo must be JPEG, PNG, or WebP and 4MB or smaller"
+        : raw;
+      toast.error(message);
+      setError(message);
     },
   });
 
@@ -103,87 +110,62 @@ export default function Register() {
     if (fromStep >= REGISTER_STEPS.length - 1) return;
 
     advancingRef.current = true;
-    holdAutoRef.current = false;
-    holdSnapshotRef.current = null;
     const ok = await registerGoNext(fromStep, form, triggerShake, setError);
     if (!ok) {
       advancingRef.current = false;
       return;
     }
 
-    setExiting(true);
+    setExitDir("forward");
     window.setTimeout(() => {
       setStep((s) => Math.min(s + 1, REGISTER_STEPS.length - 1));
-      setExiting(false);
+      setExitDir(null);
       advancingRef.current = false;
       setError("");
     }, EXIT_MS);
   };
 
   const goBack = () => {
-    if (exiting || step === 0) return;
-    advancingRef.current = false;
-    holdAutoRef.current = true;
-    holdSnapshotRef.current = null;
-    setExiting(false);
+    if (advancingRef.current || exiting || step === 0) return;
+    advancingRef.current = true;
     setError("");
-    setStep((s) => Math.max(0, s - 1));
+    setExitDir("back");
+    window.setTimeout(() => {
+      setStep((s) => Math.max(0, s - 1));
+      setExitDir(null);
+      advancingRef.current = false;
+    }, EXIT_MS);
   };
 
-  // Auto-swipe when the active card's fields become valid after user input.
-  useEffect(() => {
-    if (current.final || exiting) return;
+  const uploadSignupPhoto = async (files: File[]) => {
+    const file = files[0];
+    if (!file) return;
 
-    const snapshot = JSON.stringify(watchedFields);
-
-    // After Back: stay put until the student changes something on this card.
-    if (holdAutoRef.current) {
-      if (holdSnapshotRef.current === null) {
-        holdSnapshotRef.current = snapshot;
-        return;
-      }
-      if (snapshot === holdSnapshotRef.current) return;
-      holdAutoRef.current = false;
-      holdSnapshotRef.current = null;
+    if (!SIGNUP_AVATAR_TYPES.has(file.type)) {
+      toast.error("Use a JPEG, PNG, or WebP photo");
+      setError("Use a JPEG, PNG, or WebP photo");
+      if (fileRef.current) fileRef.current.value = "";
+      return;
+    }
+    if (file.size > SIGNUP_AVATAR_MAX_BYTES) {
+      toast.error("Photo must be 4MB or smaller");
+      setError("Photo must be 4MB or smaller");
+      if (fileRef.current) fileRef.current.value = "";
+      return;
     }
 
-    const dirty = current.fields.some(
-      (field) => form.formState.dirtyFields[field],
-    );
-    const provisionalMatricSkip =
-      current.id === "matric" && mode === "provisional";
-    if (!dirty && !provisionalMatricSkip) return;
-
-    const delay = current.immediate ? 240 : 720;
-    let cancelled = false;
-    const timer = window.setTimeout(() => {
-      void (async () => {
-        if (cancelled || advancingRef.current || holdAutoRef.current) return;
-        const fields = [...current.fields] as (keyof RegisterFormValues)[];
-        if (current.id === "confirm") fields.unshift("password");
-        if (current.id === "matric") fields.push("identityMode");
-
-        if (current.id === "matric" && mode === "matric") {
-          const matric = String(form.getValues("matricNumber") || "").trim();
-          if (!matric) return;
-        }
-
-        const ok = await form.trigger(fields);
-        if (!ok || cancelled) return;
-
-        await advance(step);
-      })();
-    }, delay);
-
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- card field watch
-  }, [watchedFields, step, current.id, current.immediate, current.final, mode]);
+    setError("");
+    setPreview(URL.createObjectURL(file));
+    await startUpload([file]);
+  };
 
   const onSubmit = async (values: RegisterFormValues) => {
     setError("");
+    if (!values.image?.trim()) {
+      setError("Upload a profile photo before creating your account");
+      toast.error("Upload a profile photo first");
+      return;
+    }
     setLoading(true);
     const result = await submitRegister(
       values,
@@ -248,12 +230,15 @@ export default function Register() {
           if (current.id === "password" || current.id === "confirm") {
             triggerShake();
           }
+          if (current.final && !form.getValues("image")) {
+            setError("Upload a profile photo before creating your account");
+          }
         })}
       >
         <RegisterCardDeck
           steps={REGISTER_STEPS}
           step={step}
-          exiting={exiting}
+          exitDir={exitDir}
         >
           <div className="flex h-full flex-col px-5 pt-5 pb-4">
             <span className="mx-auto inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-white/90 uppercase backdrop-blur-md">
@@ -281,36 +266,71 @@ export default function Register() {
                 imageUrl={imageUrl}
                 isUploading={isUploading}
                 onUploadClick={() => fileRef.current?.click()}
-                startUpload={async (files) => {
-                  await startUpload(files);
-                }}
+                startUpload={uploadSignupPhoto}
                 fileRef={fileRef}
                 onPreviewLocal={setPreview}
               />
             </div>
 
-            {/* Frosted glass footer — like the reference CTA bar */}
+            {/* Frosted glass footer — Back swipes right, Next swipes left */}
             <div className="mt-4 rounded-[22px] border border-white/15 bg-white/12 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl">
               {current.final ? (
-                <Button
-                  type="submit"
-                  disabled={loading || isUploading || !imageUrl || exiting}
-                  className="h-11 w-full rounded-full bg-white text-[#012360] hover:bg-white/90"
-                >
-                  {loading ? "Creating account…" : "Create account"}
-                </Button>
+                <div className="space-y-2">
+                  {!imageUrl && !isUploading ? (
+                    <p className="text-center text-[11px] text-white/70">
+                      Upload a JPEG, PNG, or WebP photo (max 4MB) to continue
+                    </p>
+                  ) : null}
+                  <div className="flex items-center gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      disabled={exiting || loading}
+                      onClick={goBack}
+                      className="h-11 shrink-0 rounded-full border-white/25 bg-white/10 px-4 text-white hover:bg-white/20 hover:text-white"
+                    >
+                      <ChevronLeft className="size-4" />
+                      Back
+                    </Button>
+                    <Button
+                      type="submit"
+                      disabled={loading || isUploading || !imageUrl || exiting}
+                      className="h-11 min-w-0 flex-1 rounded-full bg-white text-[#012360] hover:bg-white/90"
+                    >
+                      {isUploading
+                        ? "Uploading photo…"
+                        : loading
+                          ? "Creating account…"
+                          : "Create account"}
+                    </Button>
+                  </div>
+                </div>
               ) : (
-                <div className="flex items-center justify-between gap-3">
-                  <p className="pl-1 text-xs text-white/55">
-                    {current.immediate
-                      ? "Picks itself — swipe when ready"
-                      : "Fills in · then swipes ahead"}
-                  </p>
+                <div className="flex items-center gap-2">
+                  {step > 0 ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      disabled={exiting}
+                      onClick={goBack}
+                      className="h-10 shrink-0 rounded-full border-white/25 bg-white/10 px-3.5 text-white hover:bg-white/20 hover:text-white"
+                    >
+                      <ChevronLeft className="size-4" />
+                      Back
+                    </Button>
+                  ) : (
+                    <p className="min-w-0 flex-1 pl-1 text-xs text-white/55">
+                      Tap Next when this step looks right
+                    </p>
+                  )}
                   <Button
                     type="button"
                     disabled={exiting}
                     onClick={() => void advance(step)}
-                    className="h-10 shrink-0 rounded-full bg-white px-5 text-[#012360] hover:bg-white/90"
+                    className={cn(
+                      "h-10 shrink-0 rounded-full bg-white px-5 text-[#012360] hover:bg-white/90",
+                      step > 0 && "ml-auto",
+                    )}
                   >
                     Next
                   </Button>

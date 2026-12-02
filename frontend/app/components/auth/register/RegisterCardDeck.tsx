@@ -7,12 +7,13 @@ const STACK_DEPTH = 4;
 export function RegisterCardDeck({
   steps,
   step,
-  exiting,
+  exitDir = null,
   children,
 }: {
   steps: readonly RegisterStep[];
   step: number;
-  exiting: boolean;
+  /** Forward = swipe left (Next); back = swipe right (Back). */
+  exitDir?: "forward" | "back" | null;
   children: ReactNode;
 }) {
   const visible = steps.slice(step, step + STACK_DEPTH);
@@ -90,8 +91,14 @@ export function RegisterCardDeck({
             rotate(calc(var(--fan-rot) * 3))
             scale(calc(1 - var(--fan-scale) * 3));
         }
-        .register-card-shell.is-exiting {
+        .register-card-shell.is-exiting-forward {
           transform: translateX(-125%) rotate(-12deg) scale(0.94) !important;
+          opacity: 0 !important;
+          filter: blur(2px);
+          pointer-events: none;
+        }
+        .register-card-shell.is-exiting-back {
+          transform: translateX(125%) rotate(12deg) scale(0.94) !important;
           opacity: 0 !important;
           filter: blur(2px);
           pointer-events: none;
@@ -100,7 +107,8 @@ export function RegisterCardDeck({
           .register-card-shell {
             transition: opacity 180ms ease;
           }
-          .register-card-shell.is-exiting {
+          .register-card-shell.is-exiting-forward,
+          .register-card-shell.is-exiting-back {
             transform: none !important;
             filter: none;
           }
@@ -117,7 +125,8 @@ export function RegisterCardDeck({
               className={cn(
                 "register-card-shell absolute inset-0 overflow-hidden rounded-[28px] shadow-[0_28px_60px_-28px_rgba(1,35,96,0.55)] ring-1 ring-white/10",
                 isFront ? "is-front" : `is-depth-${depth}`,
-                isFront && exiting && "is-exiting",
+                isFront && exitDir === "forward" && "is-exiting-forward",
+                isFront && exitDir === "back" && "is-exiting-back",
               )}
               style={{
                 zIndex: STACK_DEPTH - depth,
