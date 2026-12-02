@@ -11,6 +11,7 @@ import {
   Laptop,
   Loader2,
   LogOut,
+  MessageSquareWarning,
   MonitorSmartphone,
   Palette,
   Phone,
@@ -455,6 +456,29 @@ export default function StudentProfile() {
                   {user?.aiAccessActive
                     ? `Active for ${user?.academicLevel || "your academic level"}.`
                     : "Verify association dues to unlock AI Study for your level."}
+                </p>
+              </div>
+            </Link>
+            <Link
+              to="/app/complaints"
+              className={cn(
+                "group/complaint flex items-start gap-3 rounded-[18px] border border-black/5 bg-linear-to-br from-[#f7e6ec]/80 via-muted/30 to-transparent px-3.5 py-3.5 transition duration-300 dark:border-white/10 dark:from-primary/10 dark:via-white/4",
+                "hover:border-primary/25 hover:shadow-[0_12px_28px_-18px_rgba(1,35,96,0.45)]",
+              )}
+            >
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-[#012360] text-white shadow-sm transition duration-300 group-hover/complaint:scale-105">
+                <MessageSquareWarning className="size-5" strokeWidth={2.25} />
+              </span>
+              <div className="min-w-0 pt-0.5">
+                <div className="flex items-center gap-2">
+                  <p className="text-sm font-semibold tracking-tight">
+                    Anonymous complaints
+                  </p>
+                  <StatusPill tone="neutral">Private</StatusPill>
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  Give feedback about the department — your identity stays hidden
+                  from admins.
                 </p>
               </div>
             </Link>

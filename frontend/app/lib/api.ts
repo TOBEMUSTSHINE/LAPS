@@ -38,6 +38,9 @@ import type {
   ChatBlock,
   ChatReport,
   SponsorshipEnquiry,
+  Complaint,
+  ComplaintCategory,
+  ComplaintStatus,
   Quiz,
   QuizAttempt,
   QuizBankQuestion,
@@ -751,6 +754,39 @@ export const updateSponsorship = (
   data: { status?: SponsorshipEnquiry["status"]; adminNote?: string },
 ) =>
   request<SponsorshipEnquiry>(`/sponsorship/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(data),
+  });
+
+/* ── Anonymous department complaints ─────────────────────────────── */
+export const createComplaint = (data: {
+  category: ComplaintCategory;
+  subject?: string;
+  message: string;
+}) =>
+  request<Complaint>("/complaints", {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+
+export const listMyComplaints = () => request<Complaint[]>("/complaints/mine");
+
+export const listComplaints = (params?: {
+  status?: string;
+  category?: string;
+}) => {
+  const query = new URLSearchParams();
+  if (params?.status) query.set("status", params.status);
+  if (params?.category) query.set("category", params.category);
+  const suffix = query.toString() ? `?${query}` : "";
+  return request<Complaint[]>(`/complaints${suffix}`);
+};
+
+export const updateComplaint = (
+  id: string,
+  data: { status?: ComplaintStatus; adminNote?: string },
+) =>
+  request<Complaint>(`/complaints/${id}`, {
     method: "PUT",
     body: JSON.stringify(data),
   });

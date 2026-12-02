@@ -32,6 +32,7 @@ import articlesRouter from "./routes/articles";
 import superadminRouter from "./routes/superadmin";
 import chatRouter from "./routes/chat";
 import sponsorshipRouter from "./routes/sponsorship";
+import complaintsRouter from "./routes/complaints";
 import quizzesRouter from "./routes/quizzes";
 import sessionsRouter from "./routes/sessions";
 import publicRouter from "./routes/public";
@@ -149,6 +150,7 @@ app.use("/api/articles", articlesRouter);
 app.use("/api/superadmin", superadminRouter);
 app.use("/api/chat", chatRouter);
 app.use("/api/sponsorship", sponsorshipRouter);
+app.use("/api/complaints", complaintsRouter);
 app.use("/api/quizzes", quizzesRouter);
 app.use("/api/sessions", sessionsRouter);
 app.use(

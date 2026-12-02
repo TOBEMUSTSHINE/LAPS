@@ -16,6 +16,7 @@ import {
   Check,
   Clock3,
   MessageSquare,
+  MessageSquareWarning,
   Newspaper,
   Trophy,
   Vote,
@@ -183,6 +184,12 @@ export default function StudentDashboard() {
       label: "Chat",
       hint: "Class conversations",
       icon: MessageSquare,
+    },
+    {
+      to: "/app/complaints",
+      label: "Complaints",
+      hint: "Anonymous & private",
+      icon: MessageSquareWarning,
     },
   ];
 

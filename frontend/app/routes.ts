@@ -46,6 +46,7 @@ export default [
     route("notifications", "routes/student/Notifications.tsx"),
     route("profile", "routes/student/Profile.tsx"),
     route("dues", "routes/student/Dues.tsx"),
+    route("complaints", "routes/student/Complaints.tsx"),
   ]),
   layout("routes/protected/layout.tsx", [
     route("dashboard", "routes/protected/Dashboard.tsx"),
@@ -62,6 +63,7 @@ export default [
     route("laps-command", "routes/protected/LapsCommand.tsx"),
     route("laps-chat-moderation", "routes/protected/LapsChatModeration.tsx"),
     route("laps-sponsorship", "routes/protected/LapsSponsorship.tsx"),
+    route("laps-complaints", "routes/protected/LapsComplaints.tsx"),
     route("laps-notifications", "routes/protected/LapsNotifications.tsx"),
     route("laps-quizzes", "routes/protected/LapsQuizzes.tsx"),
     route("laps-settings", "routes/protected/LapsSettings.tsx"),

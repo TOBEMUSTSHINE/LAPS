@@ -842,6 +842,33 @@ export interface SponsorshipEnquiry {
   updatedAt: string;
 }
 
+export type ComplaintCategory =
+  | "academics"
+  | "welfare"
+  | "facilities"
+  | "leadership"
+  | "harassment"
+  | "other";
+
+export type ComplaintStatus =
+  | "new"
+  | "reviewing"
+  | "resolved"
+  | "dismissed";
+
+/** Identity is never included — anonymous by design for admin viewers. */
+export interface Complaint {
+  _id: string;
+  category: ComplaintCategory;
+  subject?: string;
+  message: string;
+  status: ComplaintStatus;
+  adminNote?: string;
+  anonymous?: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export type QuizDifficulty = "easy" | "medium" | "hard";
 export type CompetitionStatus =
   | "draft"

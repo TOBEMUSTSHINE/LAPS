@@ -161,6 +161,11 @@ export const navConfig: {
           allowedRoles: ["admin", "superadmin"],
         },
         {
+          title: "Anonymous complaints",
+          url: "/laps-complaints",
+          allowedRoles: ["admin", "superadmin"],
+        },
+        {
           title: "Notifications",
           url: "/laps-notifications",
           allowedRoles: ["admin", "superadmin"],
@@ -181,10 +186,10 @@ export const navConfig: {
       allowedRoles: platformRoles,
     },
     {
-      title: "Feedback",
-      url: "/feedback",
+      title: "Anonymous complaints",
+      url: "/laps-complaints",
       icon: Send,
-      allowedRoles: platformRoles,
+      allowedRoles: ["admin", "superadmin"],
     },
   ],
 };
