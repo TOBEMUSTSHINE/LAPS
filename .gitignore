@@ -35,3 +35,6 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 frontend/package-lock.json
 frontend/bun.lock
 backend/bun.lock
+
+# temp image tooling
+.venv-img/
