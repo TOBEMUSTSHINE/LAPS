@@ -1,15 +1,14 @@
-# backend
+# LAPS backend
 
-To install dependencies:
+Bun + Express 5 API for the LAPS platform.
 
-```bash
-bun install
-```
+- Entry: `src/server.ts`
+- Default port: `5000`
+- Dev: `bun run dev` (or `bun run dev:backend` from the monorepo root)
 
-To run:
+See the monorepo docs:
 
-```bash
-bun run index.ts
-```
-
-This project was created using `bun init` in bun v1.3.3. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+- [Getting started](../docs/getting-started.md)
+- [Architecture](../docs/architecture.md)
+- [API reference](../docs/api/reference.md)
+- [SECURITY.md](../SECURITY.md)

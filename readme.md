@@ -2,6 +2,17 @@
 
 Official digital home for the **Lead City Association of Physiotherapy Students** (`laps.online`).
 
+## Documentation
+
+Full technical docs live in [`docs/`](./docs/README.md):
+
+- [Getting started](./docs/getting-started.md)
+- [Architecture](./docs/architecture.md)
+- [API reference](./docs/api/reference.md)
+- [Roles & auth](./docs/roles-and-auth.md)
+- [Data model](./docs/data-model.md)
+- [Security & deploy checklist](./SECURITY.md)
+
 ## Features
 
 - Public site: home, about, news, elections, events, learning intro, sponsorship, dues

@@ -2,6 +2,8 @@
 
 Security controls for the Lead City Association of Physiotherapy Students platform (`laps.online`).
 
+Related docs: [Documentation index](./docs/README.md) · [Deployment](./docs/deployment.md) · [Roles & auth](./docs/roles-and-auth.md)
+
 ## Stack assumptions
 
 - Frontend: React Router 7 + Vite + Better Auth client (cookie sessions)
